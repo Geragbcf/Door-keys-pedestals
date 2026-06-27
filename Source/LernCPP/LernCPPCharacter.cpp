@@ -9,6 +9,7 @@
 #include "InputActionValue.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "CPP/InteractionComponent.h"
+#include "CPP/KeyHolderComponent.h"
 #include "LernCPP.h"
 
 ALernCPPCharacter::ALernCPPCharacter()
@@ -43,6 +44,8 @@ ALernCPPCharacter::ALernCPPCharacter()
 	// Configure character movement
 	GetCharacterMovement()->BrakingDecelerationFalling = 1500.0f;
 	GetCharacterMovement()->AirControl = 0.5f;
+
+	KeyHolderComp = CreateDefaultSubobject<UKeyHolderComponent>(TEXT("KeyHolderComponent"));
 }
 
 void ALernCPPCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)

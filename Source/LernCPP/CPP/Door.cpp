@@ -21,6 +21,12 @@ void ADoor::BeginPlay()
     ClosedRotation = DoorMesh->GetRelativeRotation();
 }
 
+void ADoor::OpenDoor()
+{
+    if (bIsAnimating || bIsOpen) return;
+    StartDoorAnimation(true);
+}
+
 void ADoor::OnInteract_Implementation()
 {
     if (bIsAnimating) return;
@@ -88,5 +94,4 @@ void ADoor::FinishDoorAnimation()
 {
     bIsAnimating = false;
     DoorMesh->SetRelativeRotation(bIsOpen ? TargetRotation : ClosedRotation);
-    UE_LOG(LogTemp, Warning, TEXT("🏁 Animation FINISHED! Door is now %s"), bIsOpen ? TEXT("OPEN") : TEXT("CLOSED"));
 }

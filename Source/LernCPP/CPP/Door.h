@@ -49,6 +49,8 @@ private:
     void FinishDoorAnimation();
     
 public:
+    UFUNCTION(BlueprintCallable, Category = "Door")
+    void OpenDoor();
     UFUNCTION(BlueprintPure, Category = "Door")
     USceneComponent* GetRootDummy() const { return RootDummy; }
 };
